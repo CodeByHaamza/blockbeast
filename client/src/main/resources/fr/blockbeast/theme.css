@@ -1,0 +1,175 @@
+/* BlockBeast : aubergine profonde, or, et la couleur de chaque rareté. */
+
+.root {
+    -fond: #17112b;
+    -panneau: #221a3e;
+    -relief: #30265a;
+    -trait: #43377a;
+    -texte: #f5f0ff;
+    -discret: #ada3cf;
+    -or: #ffc93c;
+    -vert: #4fd18b;
+    -rouge: #ff5d6c;
+    -fx-font-family: "Barlow Medium";
+    -fx-font-size: 15px;
+    -fx-background-color: -fond;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-accent: -or;
+}
+.label { -fx-text-fill: -texte; }
+.icon { -fx-fill: -discret; }
+.muted { -fx-text-fill: -discret; }
+.strong { -fx-font-family: "Barlow"; -fx-font-weight: bold; }
+.mono { -fx-font-family: "Consolas", "DejaVu Sans Mono", monospace; -fx-font-size: 13px; }
+.erreur, .mauvais { -fx-text-fill: -rouge; }
+.bon { -fx-text-fill: -vert; }
+
+.titre, .logo, .logo-petit, .panel-title, .versus, .victoire, .defaite, .logo-paquet, .stat-value, .carte-nom, .degats {
+    -fx-font-family: "Lilita One";
+}
+.titre { -fx-font-size: 32px; }
+.panel-title { -fx-font-size: 20px; }
+.logo { -fx-font-size: 54px; -fx-text-fill: -or; }
+.logo-petit { -fx-font-size: 26px; -fx-text-fill: -or; }
+
+/* ---------------------------------------------------------------- structure */
+
+.fenetre { -fx-background-color: radial-gradient(center 50% 0%, radius 90%, #2c2055, -fond); }
+.entete { -fx-padding: 14 24; -fx-background-color: rgba(10, 6, 24, .45); }
+.navigation { -fx-background-color: #0f0a20; -fx-padding: 6 12; -fx-spacing: 6; }
+.panel { -fx-background-color: -panneau; -fx-background-radius: 16; -fx-padding: 18; }
+.connexion { -fx-background-color: linear-gradient(to bottom, #3a1f5c, -fond); }
+.connexion .panel { -fx-padding: 34; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, .6), 50, .1, 0, 12); }
+.demande { -fx-border-color: -or; -fx-border-width: 2; -fx-border-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, .7), 30, .1, 0, 8); }
+.superposition { -fx-background-color: rgba(9, 5, 22, .93); }
+.scene-booster { -fx-background-color: radial-gradient(center 50% 50%, radius 75%, #34205f, #0b0619); }
+.scene-combat { -fx-background-color: linear-gradient(to bottom, #45215a 0%, #8a3350 58%, #2a1638 58.2%, #120a24 100%); }
+
+.stat { -fx-background-color: -panneau; -fx-background-radius: 14; -fx-padding: 12 18; }
+.stat-value { -fx-font-size: 32px; -fx-text-fill: -or; }
+.vitrine { -fx-background-color: radial-gradient(center 50% 45%, radius 70%, #5a2f7c, #1b1336); -fx-background-radius: 14; -fx-min-height: 180; }
+.moi { -fx-background-color: rgba(255, 201, 60, .14); -fx-background-radius: 8; }
+.moi, .ligne { -fx-padding: 6 10; }
+.rang { -fx-font-family: "Lilita One"; -fx-font-size: 18px; -fx-text-fill: -or; }
+
+.pastille { -fx-padding: 3 10; -fx-background-radius: 20; -fx-font-size: 13px; -fx-text-fill: #10231a; }
+.pastille.vert { -fx-background-color: -vert; }
+.pastille.rouge { -fx-background-color: -rouge; -fx-text-fill: #2b070b; }
+.puce { -fx-padding: 3 9; -fx-background-radius: 6; -fx-text-fill: #17112b; -fx-font-size: 13px; }
+
+.toast, .toast-erreur { -fx-padding: 11 22; -fx-background-radius: 30; -fx-background-color: #f5f0ff; -fx-text-fill: #17112b; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, .6), 18, .1, 0, 5); }
+.toast-erreur { -fx-background-color: -rouge; -fx-text-fill: #2b070b; }
+
+/* ----------------------------------------------------------------- contrôles */
+
+.button, .toggle-button {
+    -fx-background-color: -relief;
+    -fx-background-radius: 10;
+    -fx-text-fill: -texte;
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+}
+.button:hover, .toggle-button:hover { -fx-background-color: -trait; }
+.button:focused, .toggle-button:focused { -fx-border-color: -texte; }
+.button:pressed { -fx-translate-y: 1; }
+.button.primary { -fx-background-color: -or; -fx-text-fill: #2a1a00; -fx-font-family: "Barlow"; -fx-font-weight: bold; }
+.button.primary:hover { -fx-background-color: #ffdb7a; }
+.button.grand { -fx-font-size: 18px; -fx-padding: 12 22; }
+.button:disabled, .toggle-button:disabled { -fx-opacity: .4; }
+.toggle-button:selected { -fx-background-color: -trait; -fx-border-color: -or; }
+.toggle-button.ligne { -fx-alignment: center-left; }
+.toggle-button.icone { -fx-background-color: transparent; -fx-padding: 4 8; -fx-border-color: transparent; }
+
+.onglet { -fx-background-color: transparent; -fx-content-display: top; -fx-text-fill: -discret; -fx-padding: 7; -fx-font-size: 13px; }
+.onglet:hover { -fx-background-color: -panneau; }
+.onglet:selected { -fx-background-color: -panneau; -fx-text-fill: -or; -fx-border-color: transparent; }
+.onglet:selected .icon { -fx-fill: -or; }
+.onglet:focused { -fx-border-color: -discret; }
+
+.text-field, .password-field, .text-area, .combo-box {
+    -fx-background-color: #150f29;
+    -fx-control-inner-background: #150f29;
+    -fx-background-radius: 10;
+    -fx-border-color: -trait;
+    -fx-border-radius: 10;
+    -fx-text-fill: -texte;
+    -fx-prompt-text-fill: -discret;
+    -fx-padding: 9 12;
+}
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused { -fx-border-color: -or; }
+.text-area { -fx-padding: 4; }
+.text-area .content { -fx-background-color: #150f29; -fx-background-radius: 8; }
+.combo-box { -fx-padding: 1 4; }
+.combo-box .list-cell { -fx-text-fill: -texte; -fx-background-color: transparent; }
+.combo-box .arrow { -fx-background-color: -discret; }
+.combo-box-popup .list-view { -fx-background-color: -panneau; -fx-border-color: -trait; }
+.combo-box-popup .list-cell { -fx-background-color: -panneau; -fx-text-fill: -texte; -fx-padding: 8 12; }
+.combo-box-popup .list-cell:hover, .combo-box-popup .list-cell:selected { -fx-background-color: -relief; }
+
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0; }
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track, .scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-background-color: transparent; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 2; -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -trait; -fx-background-radius: 6; }
+.scroll-bar .thumb:hover { -fx-background-color: -discret; }
+
+.slider .track { -fx-background-color: #150f29; -fx-pref-height: 8; }
+.slider .thumb { -fx-background-color: -or; -fx-padding: 9; }
+.slider:focused .thumb { -fx-background-color: -texte, -or; -fx-background-insets: 0, 3; }
+.progress-bar .track { -fx-background-color: #150f29; -fx-background-radius: 8; }
+.progress-bar .bar { -fx-background-color: -or; -fx-background-radius: 8; -fx-background-insets: 0; -fx-padding: 6; }
+.progress-bar:depasse .bar { -fx-background-color: -rouge; }
+.progress-bar.vie .bar { -fx-background-color: linear-gradient(to right, #ff5d6c, #ffa62b, #4fd18b); }
+
+.tooltip { -fx-background-color: #0f0a20; -fx-text-fill: -texte; -fx-font-size: 14px; -fx-padding: 10 14; -fx-background-radius: 10; }
+.auteur { -fx-fill: -or; -fx-font-family: "Barlow"; -fx-font-weight: bold; }
+.texte { -fx-fill: -texte; }
+
+/* -------------------------------------------------------------------- cartes */
+
+.grille { -fx-padding: 8; }
+.carte {
+    -couleur-rarete: #9aa3b5;
+    -fx-background-color: -couleur-rarete, linear-gradient(to bottom, derive(-couleur-rarete, -58%), #16102a);
+    -fx-background-radius: 14, 10;
+    -fx-background-insets: 0, 5;
+    -fx-padding: 11;
+}
+.carte:choisie { -fx-background-color: -or, #17112b, -couleur-rarete, linear-gradient(to bottom, derive(-couleur-rarete, -58%), #16102a); -fx-background-insets: -8, -4, 0, 5; -fx-background-radius: 20, 17, 14, 10; }
+.carte:visee { -fx-effect: dropshadow(gaussian, white, 14, .6, 0, 0); }
+.carte-active { -fx-cursor: hand; }
+.carte-nom { -fx-font-size: 17px; }
+.carte-rarete { -fx-font-family: "Barlow"; -fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: -couleur-rarete; }
+.carte-chiffre { -fx-font-family: "Barlow"; -fx-font-weight: bold; -fx-font-size: 17px; }
+.carte-dos { -fx-background-color: -or, linear-gradient(to bottom right, #5a2f8c, #1b1036); -fx-background-radius: 16, 12; -fx-background-insets: 0, 6; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, .6), 24, .1, 0, 8); }
+.emplacement { -fx-border-color: -trait; -fx-border-style: segments(8, 6); -fx-border-width: 2; -fx-border-radius: 12; }
+
+/* ------------------------------------------------------------ boosters, combat */
+
+.logo-paquet { -fx-font-size: 34px; -fx-text-fill: white; }
+.legende-paquet { -fx-font-size: 12px; -fx-text-fill: #ffe9b0; }
+.indice { -fx-font-size: 18px; }
+.nouvelle { -fx-text-fill: -or; -fx-font-family: "Barlow"; -fx-font-weight: bold; }
+.versus { -fx-font-size: 58px; -fx-text-fill: -or; }
+.camp-moi, .camp-autre { -fx-font-family: "Lilita One"; -fx-font-size: 24px; }
+.camp-moi { -fx-text-fill: -or; }
+.degats { -fx-font-size: 46px; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, black, 8, .7, 0, 2); }
+.degats.critique { -fx-text-fill: -or; }
+.degats.avantage { -fx-text-fill: #ff8a5c; }
+.bandeau { -fx-background-color: rgba(12, 7, 28, .94); -fx-padding: 30; }
+.victoire { -fx-font-size: 72px; -fx-text-fill: -or; }
+.defaite { -fx-font-size: 72px; -fx-text-fill: -discret; }
+.sur-titre { -fx-font-size: 20px; }
+
+/* -------------------------------------------------------------------- chaîne */
+
+.chaine { -fx-padding: 14; }
+.cube { -fx-min-width: 128; -fx-padding: 14 10; -fx-background-color: -panneau; -fx-background-radius: 14; -fx-border-width: 2; -fx-border-radius: 14; -fx-border-color: -trait; -fx-cursor: hand; }
+.cube.choisi { -fx-border-color: -or; -fx-background-color: -relief; }
+.cube.rompu { -fx-border-color: -rouge; -fx-background-color: #3d1530; }
+.maillon { -fx-min-width: 30; -fx-max-height: 6; -fx-background-color: -or; }
+.maillon.rompu { -fx-background-color: -rouge; -fx-background-insets: 0 9 0 9; }
