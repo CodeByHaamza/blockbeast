@@ -134,10 +134,10 @@ const char *forge_error(const ForgeOrder *order)
     Family family;
     if (!within(text_length(order->name), 2, CARD_NAME_MAX)) return "Le nom doit faire de 2 à 24 caractères.";
     if (!family_parse(order->family, &family)) return "Famille inconnue.";
-    if (!within(order->atk, 5, 70)) return "L'attaque va de 5 à 70.";
-    if (!within(order->def, 5, 50)) return "La défense va de 5 à 50.";
-    if (!within(order->hp, 30, 150)) return "Les points de vie vont de 30 à 150.";
-    if (!within(order->speed, 1, 100)) return "La vitesse va de 1 à 100.";
+    if (!within(order->atk, FORGE_ATK_MIN, FORGE_ATK_MAX)) return "L'attaque va de 5 à 70.";
+    if (!within(order->def, FORGE_DEF_MIN, FORGE_DEF_MAX)) return "La défense va de 5 à 50.";
+    if (!within(order->hp, FORGE_HP_MIN, FORGE_HP_MAX)) return "Les points de vie vont de 30 à 150.";
+    if (!within(order->speed, FORGE_SPEED_MIN, FORGE_SPEED_MAX)) return "La vitesse va de 1 à 100.";
     if (forge_cost(order) > FORGE_BUDGET) return "La carte dépasse le budget de la forge.";
     return NULL;
 }

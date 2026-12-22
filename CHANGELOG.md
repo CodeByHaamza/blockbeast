@@ -2,11 +2,6 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et les numéros le [versionnage sémantique](https://semver.org/lang/fr/).
 
-## [Non publié]
-
-### Sécurité
-- Un joueur ne peut plus glisser de séquence de terminal dans un message ou un nom de carte (caractères U+0080 à U+009F).
-
 ## [2.0.0] - 2026-12-22
 
 Reprise complète du projet rendu en janvier 2026.

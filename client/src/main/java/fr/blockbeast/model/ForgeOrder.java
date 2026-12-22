@@ -2,10 +2,16 @@ package fr.blockbeast.model;
 
 import java.util.Map;
 
-/** Une carte à forger. Le coût suit la règle du serveur, qui reste seul juge. */
+/** Une carte à forger. Le coût et les bornes suivent les règles du serveur, qui reste seul juge. */
 public record ForgeOrder(String name, int atk, int def, int hp, int speed, Family family) {
     public static final int BUDGET = 140;
     public static final int NAME_MAX = 24;
+    public static final Range ATK = new Range(5, 70);
+    public static final Range DEF = new Range(5, 50);
+    public static final Range HP = new Range(30, 150);
+    public static final Range SPEED = new Range(1, 100);
+
+    public record Range(int min, int max) {}
 
     public int cost() {
         return atk + def + hp / 2 + speed / 4;

@@ -254,7 +254,8 @@ static void screen_forge(Link *link)
     static const char *const FAMILIES[] = {"crocs", "cornes", "ecailles", "ailes"};
     static const char *const LABELS[] = {"Nom", "Famille", "Attaque", "Défense", "Points de vie", "Vitesse"};
     static const char *const KEYS[] = {"", "", "atk", "def", "pv", "vitesse"};
-    static const int MIN[] = {0, 0, 5, 5, 30, 5}, MAX[] = {0, 3, 80, 75, 230, 95};
+    static const int MIN[] = {0, 0, FORGE_ATK_MIN, FORGE_DEF_MIN, FORGE_HP_MIN, FORGE_SPEED_MIN};
+    static const int MAX[] = {0, 3, FORGE_ATK_MAX, FORGE_DEF_MAX, FORGE_HP_MAX, FORGE_SPEED_MAX};
     int values[] = {0, 0, 45, 30, 90, 60}, field = 0;
     char name[CARD_NAME_BYTES] = "";
 
