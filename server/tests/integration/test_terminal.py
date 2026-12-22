@@ -12,6 +12,7 @@ import time
 import pyte
 import pytest
 from conftest import BUILD
+from blockbeast_client import Refused
 
 UP, DOWN, RIGHT, LEFT = "\x1b[A", "\x1b[B", "\x1b[C", "\x1b[D"
 ENTER, ESCAPE = "\r", "\x1b"
@@ -159,6 +160,9 @@ def test_another_player_cannot_drive_the_terminal(terminal, player):
     terminal.open("Discussion")
     alice.call("MESSAGE", texte="bonjour à toi")
     terminal.expect("bonjour à toi")
+    for text in ("\x1b[2Jpiégé", "\u009b2Jpiégé"):
+        with pytest.raises(Refused):
+            alice.call("MESSAGE", texte=text)
     terminal.press("salut", ENTER)
     assert alice.wait("MESSAGE", lambda m: m["de"] == "Prudente")["texte"] == "salut"
 

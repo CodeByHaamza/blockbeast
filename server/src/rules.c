@@ -172,6 +172,7 @@ int text_length(const char *text)
             if ((c[i] & 0xc0) != 0x80) return -1;
             code = code << 6 | (c[i] & 0x3f);
         }
+        if (code >= 0x80 && code < 0xa0) return -1; /* contrôles C1 : U+009B vaut « ESC [ » */
         if ((extra == 2 && (code < 0x800 || within((int)code, 0xd800, 0xdfff)))
             || (extra == 3 && !within((int)code, 0x10000, 0x10ffff))) return -1;
         c += extra + 1;

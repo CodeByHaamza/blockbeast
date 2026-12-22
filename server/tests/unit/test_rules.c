@@ -125,6 +125,8 @@ static void names_are_checked(void)
     CHECK(text_length("\xc3") == -1);
     CHECK(text_length("\xed\xa0\x80") == -1); /* demi-zone Unicode interdite */
     CHECK(text_length("\x1b[31m") == -1);
+    CHECK(text_length("\xc2\x9b" "31m") == -1); /* U+009B : « ESC [ » en un seul caractère */
+    CHECK(text_length("\xc2\xa0") == 1);
 }
 
 int main(void)
