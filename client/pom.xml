@@ -10,7 +10,7 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <javafx.version>21.0.5</javafx.version>
+    <javafx.version>21.0.13.1</javafx.version>
     <main.class>fr.blockbeast.Launcher</main.class>
   </properties>
 
@@ -47,7 +47,7 @@
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.13.0</version>
+        <version>3.16.0</version>
         <configuration>
           <compilerArgs>
             <arg>-Xlint:all,-processing,-serial,-requires-automatic,-classfile</arg>
@@ -61,7 +61,7 @@
       </plugin>
       <plugin>
         <artifactId>maven-jar-plugin</artifactId>
-        <version>3.4.2</version>
+        <version>3.5.1</version>
         <configuration>
           <outputDirectory>${project.build.directory}/app</outputDirectory>
           <archive>
@@ -75,7 +75,7 @@
       <!-- target/app contient tout ce qu'il faut pour java -jar et jpackage. -->
       <plugin>
         <artifactId>maven-dependency-plugin</artifactId>
-        <version>3.8.1</version>
+        <version>3.11.0</version>
         <executions>
           <execution>
             <phase>package</phase>
