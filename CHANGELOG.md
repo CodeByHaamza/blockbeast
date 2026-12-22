@@ -2,6 +2,14 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et les numéros le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.0.1] - 2026-12-22
+
+### Corrigé
+- L'arrêt du serveur ne croise plus le ménage d'OpenSSL dans le thread d'un joueur qui part au même moment.
+
+### Modifié
+- JavaFX passe à 21.0.13.1.
+
 ## [2.0.0] - 2026-12-22
 
 Reprise complète du projet rendu en janvier 2026.
