@@ -1,0 +1,7 @@
+version: 2
+updates:
+  - { package-ecosystem: maven, directory: /client, schedule: { interval: monthly } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }
+  - { package-ecosystem: docker, directory: /server, schedule: { interval: monthly } }
+  - { package-ecosystem: docker, directory: /server/tests, schedule: { interval: monthly } }
+  - { package-ecosystem: docker-compose, directory: /, schedule: { interval: monthly } }
