@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.ttf binary
+server/src/portraits.c linguist-generated=true
+db/02_base_cards.sql linguist-generated=true
+assets/cards/*.svg linguist-generated=true

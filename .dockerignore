@@ -1,0 +1,7 @@
+**/build/
+**/target/
+.git/
+.env
+assets/
+client/
+docs/

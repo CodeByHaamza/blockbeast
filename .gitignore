@@ -1,0 +1,12 @@
+# compilation
+build/
+target/
+__pycache__/
+.pytest_cache/
+
+# réglages locaux
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store
