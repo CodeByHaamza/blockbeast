@@ -1,7 +1,24 @@
 version: 2
 updates:
-  - { package-ecosystem: maven, directory: /client, schedule: { interval: monthly } }
-  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }
-  - { package-ecosystem: docker, directory: /server, schedule: { interval: monthly } }
-  - { package-ecosystem: docker, directory: /server/tests, schedule: { interval: monthly } }
-  - { package-ecosystem: docker-compose, directory: /, schedule: { interval: monthly } }
+  - package-ecosystem: maven
+    directory: /client
+    schedule: { interval: monthly }
+    groups:
+      client: { patterns: ["*"] }
+    ignore:
+      # JavaFX suit la version de Java : 21, la version stable à long terme.
+      - { dependency-name: "org.openjfx:*", update-types: ["version-update:semver-major"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: docker
+    directories: [/server, /server/tests]
+    schedule: { interval: monthly }
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: monthly }
+    ignore:
+      # Une version majeure de PostgreSQL ne relit pas les données de la précédente.
+      - { dependency-name: postgres, update-types: ["version-update:semver-major"] }
