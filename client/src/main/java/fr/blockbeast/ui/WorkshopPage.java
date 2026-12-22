@@ -33,10 +33,10 @@ final class WorkshopPage extends HBox {
     private final Button forge;
     private final Label left = Ui.label("", "strong");
     private final TextField name = new TextField();
-    private final Slider atk = slider(5, 80, 45);
-    private final Slider def = slider(5, 75, 30);
-    private final Slider hp = slider(30, 230, 90);
-    private final Slider speed = slider(5, 95, 60);
+    private final Slider atk = slider(ForgeOrder.ATK, 45);
+    private final Slider def = slider(ForgeOrder.DEF, 30);
+    private final Slider hp = slider(ForgeOrder.HP, 90);
+    private final Slider speed = slider(ForgeOrder.SPEED, 60);
     private final ToggleGroup families = new ToggleGroup();
     private final ProgressBar budget = new ProgressBar();
     private final Label cost = Ui.label("", "strong");
@@ -101,8 +101,8 @@ final class WorkshopPage extends HBox {
         return Ui.grow(panel);
     }
 
-    private Slider slider(int min, int max, int value) {
-        var slider = new Slider(min, max, value);
+    private Slider slider(ForgeOrder.Range range, int value) {
+        var slider = new Slider(range.min(), range.max(), value);
         slider.setBlockIncrement(1);
         slider.valueProperty().addListener((o, before, now) -> refresh());
         HBox.setHgrow(slider, Priority.ALWAYS);

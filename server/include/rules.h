@@ -15,6 +15,14 @@
 #define BOOSTER_CAP 10 /* au-delà, le temps n'offre plus rien */
 
 #define FORGE_BUDGET 140
+#define FORGE_ATK_MIN 5
+#define FORGE_ATK_MAX 70
+#define FORGE_DEF_MIN 5
+#define FORGE_DEF_MAX 50
+#define FORGE_HP_MIN 30
+#define FORGE_HP_MAX 150
+#define FORGE_SPEED_MIN 1
+#define FORGE_SPEED_MAX 100
 #define USERNAME_MIN 3
 #define USERNAME_MAX 16
 #define CARD_NAME_MAX 24 /* caractères */
