@@ -1,0 +1,21 @@
+name: Idée
+description: Une fonctionnalité, une carte, un équilibrage.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Qu'est-ce qui manque au jeu ?
+    validations: { required: true }
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Ce que tu proposes
+  - type: checkboxes
+    id: portee
+    attributes:
+      label: Ce que ça touche
+      options:
+        - label: Les règles du jeu (à écrire aussi dans docs/REGLES.md)
+        - label: Le protocole (à écrire aussi dans docs/PROTOCOLE.md)
+        - label: Le schéma de la base
