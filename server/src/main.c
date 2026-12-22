@@ -1,6 +1,7 @@
 #include <arpa/inet.h>
 #include <errno.h>
 #include <netinet/in.h>
+#include <openssl/crypto.h>
 #include <poll.h>
 #include <pthread.h>
 #include <signal.h>
@@ -42,6 +43,9 @@ static void *serve_client(void *context)
     }
     linebuf_free(&buffer);
     protocol_disconnected(worker.session);
+    /* session_close autorise l'arrêt du programme : OpenSSL doit avoir rangé
+     * avant les données de ce thread, sinon les deux ménages se croisent. */
+    OPENSSL_thread_stop();
     session_close(worker.session);
     return NULL;
 }
