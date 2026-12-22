@@ -1,0 +1,60 @@
+# docker compose up --build        base, serveur et deux bots
+name: blockbeast
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-blockbeast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copie .env.example vers .env}
+      POSTGRES_DB: ${POSTGRES_DB:-blockbeast}
+    volumes:
+      - donnees:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Par TCP : pendant l'initialisation, PostgreSQL n'écoute que sur sa socket locale.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  server:
+    build: ./server
+    image: blockbeast-server
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-blockbeast}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-blockbeast}
+      BB_BOT_TOKEN: ${BB_BOT_TOKEN:?copie .env.example vers .env}
+      BB_BOOSTER_RECHARGE: ${BB_BOOSTER_RECHARGE:-3600}
+    ports:
+      - "${BB_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  bot-debutant: &bot
+    image: blockbeast-server
+    command: ["blockbeast-bot", "BotDebutant", "server"]
+    environment: &bot-env
+      BB_BOT_TOKEN: ${BB_BOT_TOKEN}
+      BB_BOT_NIVEAU: debutant
+    healthcheck:
+      disable: true
+    depends_on:
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  bot-expert:
+    <<: *bot
+    command: ["blockbeast-bot", "BotExpert", "server"]
+    environment:
+      <<: *bot-env
+      BB_BOT_NIVEAU: expert
+
+volumes:
+  donnees:
